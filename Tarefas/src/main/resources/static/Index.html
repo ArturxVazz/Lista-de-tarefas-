@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <title>Gerenciador de Tarefas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Gerenciador de Tarefas</h1>
+        <button id="btnNew">Incluir nova tarefa</button>
+    </header>
+
+    <main>
+        <section>
+            <h3>Tarefas</h3>
+            <div id="tasksList"></div>
+        </section>
+    </main>
+</div>
+
+<div id="modal" class="modal hidden">
+    <div class="modal-content">
+        <h3>Nova tarefa</h3>
+        <form id="taskForm">
+            <div class="form-group">
+                <label for="titulo">Título *</label>
+                <input type="text" id="titulo" required>
+            </div>
+            <div class="form-group">
+                <label for="responsavel">Responsável *</label>
+                <input type="text" id="responsavel" required>
+            </div>
+            <div class="form-group">
+                <label for="dataDeTermino">Data de término *</label>
+                <input type="date" id="dataDeTermino" required>
+            </div>
+            <div class="form-group">
+                <label for="detalhamento">Detalhamento</label>
+                <textarea id="detalhamento"></textarea>
+            </div>
+
+            <div class="actions">
+                <button type="button" id="btnCancel">Cancelar</button>
+                <button type="submit" id="btnSave">Salvar</button>
+            </div>
+        </form>
+        <div id="formMsg"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
