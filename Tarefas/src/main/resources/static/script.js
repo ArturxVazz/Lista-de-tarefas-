@@ -2,6 +2,7 @@ const API_URL = "http://localhost:8080/api/tarefas";
 
 document.addEventListener("DOMContentLoaded", () => {
   const btnNew = document.getElementById("btnNew");
+  const btnAtualizar = document.getElementById("btn")
   const modal = document.getElementById("modal");
   const btnCancel = document.getElementById("btnCancel");
   const form = document.getElementById("taskForm");
@@ -80,12 +81,14 @@ async function loadTasks() {
 
       const div = document.createElement("div");
       div.className = "task" + (overdue ? " overdue" : "");
-      
+
       div.innerHTML = `
         <h4>${t.titulo}</h4>
         <p>${t.detalhamento || ""}</p>
-        <small>Responsável: ${t.responsavel} | Data: ${formatDate(t.dataDeTermino)} ${overdue ? " - ATRASADA" : ""}</small>
+        <small>Responsável: ${t.responsavel} | Data: ${formatDate(t.dataDeTermino)} ${overdue ? " - ATRASADA" : ""} </small>
+        <button id="btn-atualizar"> Atualizar </button>
       `;
+
       list.appendChild(div);
     });
   } catch (err) {

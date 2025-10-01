@@ -3,17 +3,14 @@ package com.br.Tarefas.Service;
 import com.br.Tarefas.Model.TaskDto;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Service
 public class TaskService {
     private Map <String, TaskDto> mapTask;
 
     public TaskService(){
-        mapTask = new HashMap<>();
+        mapTask = new LinkedHashMap<>();
     }
 
     public TaskDto adicionarTarefa(TaskDto novaTarefa) {
@@ -21,9 +18,21 @@ public class TaskService {
         return novaTarefa;
     }
 
-
     public List<TaskDto> ListarTodos (){
         return new ArrayList<>(mapTask.values());
     }
+
+    public TaskDto AtualizarTarefas (String tituloOriginal,TaskDto tarefaAtualizada){
+       if(mapTask.containsKey(tituloOriginal)) {
+           mapTask.remove(tituloOriginal);
+       }
+       mapTask.put(tarefaAtualizada.getTitulo(), tarefaAtualizada);
+
+       return tarefaAtualizada;
+    }
+
+
+
+
 
 }

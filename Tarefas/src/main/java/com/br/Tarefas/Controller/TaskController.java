@@ -27,6 +27,8 @@ public class TaskController {
         return TaskService1.adicionarTarefa(novaTarefa);
     }
 
-
-
+    @PutMapping("/{tituloOriginal}")
+    public TaskDto AtualizarTarefa(@PathVariable String tituloOriginal, @RequestBody TaskDto tarefaAtualizada){
+        return TaskService1.AtualizarTarefas(tituloOriginal,tarefaAtualizada);
+    }
 }
